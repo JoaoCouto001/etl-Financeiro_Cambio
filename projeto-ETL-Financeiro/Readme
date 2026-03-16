@@ -1,0 +1,25 @@
+# 📈 ETL de Cotações Financeiras (API para SQLite)
+
+## 📌 Sobre o Projeto
+
+Este é um projeto prático de **Engenharia de Dados** que constrói um pipeline ETL (Extract, Transform, Load). O objetivo do script é consumir dados em tempo real de uma API financeira pública, limpar e tipar esses dados utilizando Python e Pandas, e armazená-los progressivamente em um banco de dados relacional.
+
+## ⚙️ Arquitetura do Pipeline
+
+1. **Extração (E):** Consumo da [AwesomeAPI](https://docs.awesomeapi.com.br/api-de-moedas) via biblioteca `requests` para obter a cotação atual do Dólar (USD), Euro (EUR) e Bitcoin (BTC) em formato JSON.
+2. **Transformação (T):** Conversão do JSON em um DataFrame estruturado via `pandas`. Realização de limpeza de dados, padronização de nomenclatura de colunas (padrão _Snake Case_ para bancos relacionais) e conversão de tipos (Strings transformadas em `float` numéricos e `datetime`).
+3. **Carga (L):** Inserção do DataFrame processado em um banco de dados **SQLite3** local. O script utiliza a regra de `append`, permitindo que o banco de dados forme um histórico cumulativo a cada nova execução.
+
+## 🛠️ Tecnologias Utilizadas
+
+- **Python** (Linguagem principal)
+- **Requests** (Requisições HTTP)
+- **Pandas** (Manipulação e Análise de Dados)
+- **SQLite3** (Armazenamento de Dados)
+
+## 🚀 Como executar na sua máquina
+
+1. Clone o repositório:
+   ```bash
+   git clone [https://github.com/SEU_USUARIO/NOME_DO_SEU_REPOSITORIO.git](https://github.com/SEU_USUARIO/NOME_DO_SEU_REPOSITORIO.git)
+   ```
